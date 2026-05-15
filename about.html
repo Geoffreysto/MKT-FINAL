@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formatime | The Founder</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        /* --- THE "ARCHITECT OF TIME" THEME --- */
+
+        /* 1. Video Background */
+        .video-bg {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            z-index: -2;
+            object-fit: cover;
+            filter: brightness(25%) sepia(10%);
+        }
+
+        /* 2. Global Styles */
+        body {
+            overflow-x: hidden;
+            margin: 0;
+            background: #000;
+            color: white;
+            font-family: 'Helvetica Neue', sans-serif;
+        }
+
+        /* 3. The "Golden Thread" Timeline Line */
+        .timeline-line {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 0%;
+            background: linear-gradient(to bottom, #d4af37, transparent);
+            box-shadow: 0 0 15px #d4af37;
+            z-index: 0;
+            transform: translateX(-50%);
+            transition: height 0.1s linear;
+        }
+
+        /* 4. The Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            padding-top: 100px;
+            padding-bottom: 100px;
+        }
+
+        /* 5. The Manifesto (Typewriter Effect) */
+        .manifesto-section {
+            text-align: center;
+            margin-bottom: 150px;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .typewriter h1 {
+            /* MASSIVE WHITE TEXT */
+            font-size: 5.5rem; 
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            letter-spacing: -3px;
+            display: inline-block;
+            border-right: 4px solid #d4af37;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+            animation: blink 0.75s step-end infinite;
+            line-height: 1;
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        .manifesto-sub {
+            /* BIG YELLOW TEXT */
+            font-size: 2.2rem; 
+            color: #d4af37;
+            margin-top: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 1s ease 2s;
+            font-weight: 700; /* Made Bold */
+            letter-spacing: 1px;
+            text-transform: uppercase; /* Optional: Makes it look more like a slogan */
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.4); /* Subtle glow */
+        }
+
+        .manifesto-sub.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 6. Story Blocks */
+        .story-block {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 150px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .story-block.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Alternating layout for even items */
+        .story-block:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        /* FORCE REVERSE CLASS: Use this to force image left, text right */
+        .story-block.force-reverse {
+            flex-direction: row-reverse !important;
+        }
+
+
+        /* Glass Text Cards */
+        .story-text {
+            width: 45%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 4px;
+            position: relative;
+        }
+        
+        .story-text::before {
+            content: ''; position: absolute; top: -1px; left: -1px; width: 20px; height: 20px;
+            border-top: 2px solid #d4af37; border-left: 2px solid #d4af37;
+        }
+        .story-text::after {
+            content: ''; position: absolute; bottom: -1px; right: -1px; width: 20px; height: 20px;
+            border-bottom: 2px solid #d4af37; border-right: 2px solid #d4af37;
+        }
+
+        .story-text h2 {
+            color: #fff;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .story-text p {
+            color: #ccc;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Standard Images */
+        .story-image {
+            width: 48%; 
+            height: 600px; /* Taller for better portrait fit */
+            position: relative;
+            padding: 0;
+            margin: 0;
+        }
+
+        .story-image img.standard-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+            filter: grayscale(100%) contrast(1.2);
+            transition: 0.5s;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        }
+
+        .story-block:hover .story-image img.standard-img {
+            filter: grayscale(0%) contrast(1.1);
+            transform: scale(1.02);
+        }
+
+        /* --- THE REAL LANDO NORRIS "FLASHLIGHT" EFFECT --- */
+        .lando-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            cursor: none;
+            border: none; /* Ensure no border padding */
+            background: #000;
+        }
+
+        /* Common style for both layers */
+        .lando-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* KEY: Ensure it fills space and anchors LEFT */
+            object-fit: cover; 
+            object-position: left center; 
+            pointer-events: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* BOTTOM LAYER: The Helmet */
+        .layer-helmet {
+            z-index: 1;
+        }
+
+        /* TOP LAYER: The Face (Sharp hole mask) */
+        .layer-face {
+            z-index: 2;
+            mask-image: radial-gradient(
+                circle 150px at var(--x, 50%) var(--y, 50%),
+                transparent 98%, 
+                black 100%
+            );
+            -webkit-mask-image: radial-gradient(
+                circle 150px at var(--x, 50%) var(--y, 50%),
+                transparent 98%, 
+                black 100%
+            );
+        }
+
+        /* Custom Cursor Ring */
+        .cursor-ring {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 300px;
+            height: 300px;
+            border: 2px solid rgba(212, 175, 55, 0.8); 
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 3;
+            left: var(--x, 50%);
+            top: var(--y, 50%);
+            transition: opacity 0.2s;
+            opacity: 0;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .lando-wrapper:hover .cursor-ring {
+            opacity: 1;
+        }
+
+
+        /* 7. Signature */
+        .signature-section {
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .sig-line {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 4rem;
+            color: #d4af37;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            transform: rotate(-5deg);
+            display: inline-block;
+        }
+
+        .btn {
+            background: transparent; color: #d4af37; border: 1px solid #d4af37;
+            padding: 15px 40px; font-size: 1.1rem; letter-spacing: 2px;
+            text-transform: uppercase; transition: 0.3s; display: inline-block;
+            text-decoration: none;
+        }
+        .btn:hover { background: #d4af37; color: #000; box-shadow: 0 0 30px rgba(212, 175, 55, 0.4); }
+
+    </style>
+</head>
+<body>
+
+    <video autoplay muted loop playsinline class="video-bg">
+        <source src="about-bg.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="timeline-line" id="progressLine"></div>
+
+    <nav class="navbar">
+        <div class="logo">FORMATIME</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="story.html">Story</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="gallery.html">The Vault</a></li> <li><a href="about.html" class="active">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <div class="manifesto-section">
+            <div class="typewriter">
+                <h1 id="typewriterText">From Santa Cruz to Decorah.</h1>
+            </div>
+            <p class="manifesto-sub">"A journey defined by time, tennis, and mechanics."</p>
+        </div>
+
+        <div class="story-block">
+            <div class="story-text">
+                <h2>The Origin</h2>
+                <p>I was born in <strong>Santa Cruz, Bolivia</strong>. My journey brought me to <strong>Luther College</strong> in Iowa, where I am currently studying. But my mind has always been mechanical. I don't just look at objects; I look at how they are built.</p>
+            </div>
+            <div class="story-image">
+                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80" class="standard-img" alt="Journey">
+            </div>
+        </div>
+
+        <div class="story-block">
+            <div class="story-text">
+                <h2>The First Spark</h2>
+                <p>It started with a <strong>Tag Heuer Professional 2000</strong>. It wasn't the most expensive watch in the world, but to me, it was perfection. That bezel click, the weight of the steel—it hooked me. I became obsessed with watch content, learning everything about movements and history.</p>
+            </div>
+            <div class="story-image">
+                <img src="images/tag me.avif" class="standard-img" alt="Tag Heuer Watch">
+            </div>
+        </div>
+
+        <div class="story-block force-reverse">
+            <div class="story-text">
+                <h2>The Force of Mechanics</h2>
+                <p>As a <strong>tennis player</strong>, I understand the physical stress the sport puts on equipment. Seeing Rafael Nadal wear the <strong>Richard Mille RM 027</strong> during matches was a important moment for me; it showed me that that high-end mechanisms could withstand extreme force. That level of engineering—where durability meets complex design—is the foundation of <strong>Formatime</strong>.</p>
+            </div>
+            
+            <div class="story-image">
+                <div class="lando-wrapper" id="landoReveal">
+                    
+                    <div class="cursor-ring"></div>
+
+                    <img src="./images/half-helmet.jpg" class="lando-layer layer-helmet" alt="Ferrari Helmet">
+                    
+                    <img src="./images/half-face.jpg" class="lando-layer layer-face" alt="My Face">
+                    
+                </div>
+            </div>
+        </div>
+
+        <div class="signature-section">
+            <p style="color: #fff; letter-spacing: 2px; text-transform: uppercase;">Founder & Watchmaker</p>
+            <h2 class="sig-line">The Student</h2>
+            <div style="margin-top: 40px;">
+                <a href="contact.html" class="btn">Talk To Me</a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Formatime. Hand Assembled.</p>
+    </footer>
+
+    <script>
+        // 1. Typewriter Effect
+        const textElement = document.getElementById('typewriterText');
+        const text = textElement.innerText;
+        textElement.innerText = '';
+        textElement.style.width = 'auto'; 
+        
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                textElement.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100); 
+            } else {
+                textElement.style.borderRight = 'none';
+                document.querySelector('.manifesto-sub').classList.add('visible');
+            }
+        }
+        setTimeout(typeWriter, 500);
+
+        // 2. Scroll Animations
+        const line = document.getElementById('progressLine');
+        const blocks = document.querySelectorAll('.story-block');
+
+        window.addEventListener('scroll', () => {
+            const scrollTotal = document.body.scrollHeight - window.innerHeight;
+            const scrollCurrent = window.scrollY;
+            const scrollPercentage = (scrollCurrent / scrollTotal) * 100;
+            line.style.height = scrollPercentage + '%';
+
+            blocks.forEach(block => {
+                const blockTop = block.getBoundingClientRect().top;
+                const triggerPoint = window.innerHeight / 1.3;
+
+                if (blockTop < triggerPoint) {
+                    block.classList.add('visible');
+                }
+            });
+        });
+        window.dispatchEvent(new Event('scroll'));
+
+        // 3. LANDO "FLASHLIGHT" EFFECT LOGIC
+        const landoWrapper = document.getElementById('landoReveal');
+
+        landoWrapper.addEventListener('mousemove', function(e) {
+            const rect = landoWrapper.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            landoWrapper.style.setProperty('--x', x + 'px');
+            landoWrapper.style.setProperty('--y', y + 'px');
+        });
+
+    </script>
+
+</body>
+</html>

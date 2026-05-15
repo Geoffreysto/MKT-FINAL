@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formatime | The Rebellion</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        /* --- THE "REBELLION MANIFESTO" THEME --- */
+
+        /* 1. Video Background */
+        .video-bg {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            z-index: -2;
+            object-fit: cover;
+            filter: brightness(30%) contrast(1.1);
+        }
+
+        /* 2. Reading Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 75px; /* Just below nav */
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 99;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #d4af37;
+            width: 0%;
+            transition: width 0.1s;
+            box-shadow: 0 0 10px #d4af37;
+        }
+
+        /* 3. The Narrative Container */
+        .story-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 120px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 4. Typography & Animations */
+        .chapter {
+            margin-bottom: 100px;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.6);
+            border-left: 2px solid #d4af37; /* The Gold Line */
+            backdrop-filter: blur(10px);
+            opacity: 0; /* Hidden initially */
+            transform: translateX(-50px);
+            transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .chapter.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .chapter h2 {
+            font-size: 3rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        /* The Pulse Effect on Headers */
+        .chapter h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #d4af37;
+            animation: pulseWidth 3s infinite;
+        }
+
+        @keyframes pulseWidth {
+            0% { width: 30px; opacity: 0.5; }
+            50% { width: 100px; opacity: 1; }
+            100% { width: 30px; opacity: 0.5; }
+        }
+
+        .chapter p {
+            color: #ccc;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-family: 'Georgia', serif; /* Editorial feel */
+        }
+
+        .chapter strong {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .chapter em {
+            color: #d4af37;
+            font-style: italic;
+        }
+
+        /* 5. The "Big Quote" Section */
+        .quote-box {
+            text-align: center;
+            margin: 150px 0;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: 1s ease;
+        }
+
+        .quote-box.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .quote-text {
+            font-size: 2.5rem;
+            color: #fff;
+            font-weight: bold;
+            font-family: sans-serif;
+            text-transform: uppercase;
+            line-height: 1.2;
+            text-shadow: 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        .quote-author {
+            color: #d4af37;
+            margin-top: 20px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* 6. The Promise (Conclusion) */
+        .promise-box {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(20,20,20,0.9), rgba(10,10,10,0.95));
+            padding: 60px;
+            border: 1px solid #d4af37;
+            border-radius: 4px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: 1s ease;
+        }
+
+        .promise-box.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .promise-equation {
+            font-size: 1.5rem;
+            color: #d4af37;
+            font-family: monospace;
+            margin: 30px 0;
+            padding: 20px;
+            border-top: 1px dashed #555;
+            border-bottom: 1px dashed #555;
+        }
+
+        .btn {
+            background: transparent;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            display: inline-block;
+            margin-top: 30px;
+        }
+
+        .btn:hover {
+            background: #d4af37;
+            color: #000;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+    </style>
+</head>
+<body>
+
+    <video autoplay muted loop playsinline class="video-bg">
+        <source src="./images/1034068-hd_1920_1080_25fps.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="readingBar"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">FORMATIME</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="story.html" class="active">Story</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="gallery.html">The Vault</a></li> <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="story-wrapper">
+        
+        <div class="chapter reveal">
+            <h2>The Doubt</h2>
+            <p><strong>It started with a simple 'What If?'</strong> I was looking at the flawless mechanics of a Swiss caliber and the rugged, perfect dimensions of a Japanese case. The industry keeps these worlds separated by oceans and heritage.</p>
+            <p>I wondered: <em>"What happens if I combine them?"</em></p>
+            <p>The doubt wasn't if it was possible—it was why it hadn't been done. I asked a watchmaker, and he told me the parts wouldn't speak the same language. That was the moment I knew I had to find out for myself.</p>
+        </div>
+
+        <div class="quote-box reveal">
+            <div class="quote-text">"Impossible is just a limitation of the imagination."</div>
+            <div class="quote-author">- The Founder</div>
+        </div>
+
+        <div class="chapter reveal">
+            <h2>Breaking the Rules</h2>
+            <p>That "impossible" stuck with me. The watch industry is built on closed doors. Rolex parts only fit Rolex. Omega only fits Omega. They want you to stay in their lane.</p>
+            <p>I decided to break out of the lane. I bought my own tools, sourced parts from across the globe, and built my first hybrid watch on my table. It had a Swiss heart, a Japanese face, and an Italian leather strap. It was perfect because it was <strong>mine</strong>.</p>
+        </div>
+
+        <div class="chapter reveal">
+            <h2>The Birth of Formatime</h2>
+            <p>I realized that true luxury isn't about a brand name on a dial—it's about freedom. The freedom to design exactly what you wear on your wrist.</p>
+            <p>Formatime was created to give that freedom to you. We dismantled the traditional supply chain. We source authentic parts from every major brand in the world and bring them to one workbench.</p>
+        </div>
+
+        <div class="promise-box reveal">
+            <h2>Our Promise</h2>
+            <p>We don't charge you a 500% markup for a logo. Our pricing is radical in its transparency.</p>
+            
+            <div class="promise-equation">
+                COST OF PARTS + HAND LABOR = YOUR LEGACY
+            </div>
+
+            <p>No hidden fees. No "exclusive" clubs. Just the watch you designed, built by hand, for you.</p>
+            <a href="products.html" class="btn">Start Designing</a>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Formatime. Hand Assembled.</p>
+    </footer>
+
+    <script>
+        // 1. Reading Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("readingBar").style.width = scrolled + "%";
+        });
+
+        // 2. Reveal Elements on Scroll
+        const reveals = document.querySelectorAll('.reveal');
+
+        function revealOnScroll() {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 100;
+
+            reveals.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Trigger once on load
+        revealOnScroll();
+    </script>
+
+</body>
+</html>

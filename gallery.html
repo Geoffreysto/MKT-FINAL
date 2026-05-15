@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formatime | The Vault</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        /* --- THE "VAULT" THEME --- */
+
+        /* 1. Background */
+        .video-bg {
+            position: fixed; right: 0; bottom: 0;
+            min-width: 100%; min-height: 100%;
+            z-index: -2; object-fit: cover;
+            filter: grayscale(100%) brightness(15%);
+        }
+
+        /* 2. Layout */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header-section h2 {
+            font-size: 3.5rem; color: #fff;
+            text-transform: uppercase; letter-spacing: 5px;
+            border-bottom: 2px solid #d4af37;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .header-section p {
+            color: #888; margin-top: 15px; font-family: monospace; letter-spacing: 2px;
+        }
+
+        /* 3. The Masonry Grid */
+        .vault-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        /* 4. The Vault Cards */
+        .vault-card {
+            position: relative;
+            height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #333;
+            cursor: crosshair;
+            transition: 0.3s;
+        }
+
+        .vault-card:hover {
+            border-color: #d4af37;
+            transform: scale(1.02);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+            z-index: 10;
+        }
+
+        .vault-card img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+            filter: brightness(0.7);
+        }
+
+        .vault-card:hover img {
+            filter: brightness(0.4); /* Darken image to show text */
+            transform: scale(1.1);
+        }
+
+        /* 5. The "Recipe" Overlay (Hidden until hover) */
+        .build-specs {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center;
+            opacity: 0;
+            transition: 0.3s;
+            padding: 20px;
+        }
+
+        .vault-card:hover .build-specs {
+            opacity: 1;
+        }
+
+        .build-id {
+            color: #d4af37; font-family: monospace; font-size: 0.9rem;
+            border: 1px solid #d4af37; padding: 5px 10px; margin-bottom: 20px;
+        }
+
+        .specs-list {
+            list-style: none; color: #fff;
+        }
+
+        .specs-list li {
+            font-size: 1.1rem; margin-bottom: 10px;
+            transform: translateY(20px); opacity: 0;
+            transition: 0.3s;
+        }
+
+        .specs-list span {
+            color: #888; font-size: 0.8rem; text-transform: uppercase; display: block;
+        }
+
+        /* Staggered Text Animation */
+        .vault-card:hover li:nth-child(1) { transition-delay: 0.1s; transform: translateY(0); opacity: 1; }
+        .vault-card:hover li:nth-child(2) { transition-delay: 0.2s; transform: translateY(0); opacity: 1; }
+        .vault-card:hover li:nth-child(3) { transition-delay: 0.3s; transform: translateY(0); opacity: 1; }
+
+        .action-link {
+            margin-top: 20px; color: #fff; text-decoration: underline; font-size: 0.9rem;
+            opacity: 0; transform: translateY(20px); transition: 0.3s 0.4s;
+        }
+        .vault-card:hover .action-link { opacity: 1; transform: translateY(0); }
+
+    </style>
+</head>
+<body>
+
+    <video autoplay muted loop playsinline class="video-bg">
+        <source src="gallery-bg.mp4" type="video/mp4">
+    </video>
+
+    <nav class="navbar">
+        <div class="logo">FORMATIME</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="story.html">Story</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="gallery.html" class="active">The Vault</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="header-section">
+            <h2>The Vault</h2>
+            <p>// ARCHIVE OF COMPLETED COMMISSIONS</p>
+        </div>
+
+        <div class="vault-grid">
+            
+            <div class="vault-card">
+                <img src="./images/build1.png" alt="Watch Build">
+                <div class="build-specs">
+                    <div class="build-id">BUILD #001</div>
+                    <ul class="specs-list">
+                        <li><span>Face</span> Rolex Submariner Style</li>
+                        <li><span>Engine</span> Seiko NH35</li>
+                        <li><span>Strap</span> Bond NATO</li>
+                    </ul>
+                    <a href="contact.html" class="action-link">Build This</a>
+                </div>
+            </div>
+
+            <div class="vault-card">
+                <img src="./images/build2.png" alt="Watch Build">
+                <div class="build-specs">
+                    <div class="build-id">BUILD #002</div>
+                    <ul class="specs-list">
+                        <li><span>Face</span> Panerai Luminor Style</li>
+                        <li><span>Engine</span> Unitas 6497</li>
+                        <li><span>Strap</span> Vintage Leather</li>
+                    </ul>
+                    <a href="contact.html" class="action-link">Build This</a>
+                </div>
+            </div>
+
+            <div class="vault-card">
+                <img src="./images/build3.png" alt="Watch Build">
+                <div class="build-specs">
+                    <div class="build-id">BUILD #003</div>
+                    <ul class="specs-list">
+                        <li><span>Face</span> Patek Nautilus Style</li>
+                        <li><span>Engine</span> Miyota 9015</li>
+                        <li><span>Strap</span> Integrated Gold</li>
+                    </ul>
+                    <a href="contact.html" class="action-link">Build This</a>
+                </div>
+            </div>
+
+            <div class="vault-card">
+                <img src="./images/build4.png" alt="Watch Build">
+                <div class="build-specs">
+                    <div class="build-id">BUILD #004</div>
+                    <ul class="specs-list">
+                        <li><span>Face</span> Omega Seamaster Style</li>
+                        <li><span>Engine</span> ETA 2824</li>
+                        <li><span>Strap</span> Black Rubber</li>
+                    </ul>
+                    <a href="contact.html" class="action-link">Build This</a>
+                </div>
+            </div>
+
+            <div class="vault-card">
+                <img src="./images/build5.png" alt="Watch Build">
+                <div class="build-specs">
+                    <div class="build-id">BUILD #005</div>
+                    <ul class="specs-list">
+                        <li><span>Face</span> Cartier Santos Style</li>
+                        <li><span>Engine</span> Ronda Quartz</li>
+                        <li><span>Strap</span> Black Alligator</li>
+                    </ul>
+                    <a href="contact.html" class="action-link">Build This</a>
+                </div>
+            </div>
+
+            <div class="vault-card">
+                <img src="./images/build6.png" alt="Watch Build">
+                <div class="build-specs">
+                    <div class="build-id">BUILD #006</div>
+                    <ul class="specs-list">
+                        <li><span>Face</span> Breitling Navitimer Style</li>
+                        <li><span>Engine</span> Valjoux 7750</li>
+                        <li><span>Strap</span> Steel Mesh</li>
+                    </ul>
+                    <a href="contact.html" class="action-link">Build This</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Formatime. Hand Assembled.</p>
+    </footer>
+
+</body>
+</html>

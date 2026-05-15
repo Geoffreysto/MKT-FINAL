@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formatime | Movements</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        /* --- THE "ENGINE ROOM" THEME --- */
+
+        /* 1. Video Background Fix */
+        .video-bg {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            z-index: -2;
+            object-fit: cover;
+            filter: brightness(30%) contrast(1.2); /* Dark and moody */
+        }
+
+        /* 2. The Holographic Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 50px;
+            
+            /* The Glass Effect */
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(212, 175, 55, 0.3); /* Gold top edge */
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3); /* Gold bottom edge */
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+        }
+
+        /* 3. Text Styling */
+        .text-section h2 {
+            font-size: 3rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .text-section p {
+            color: #ccc;
+            font-family: monospace; /* Tech font feel */
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+        }
+
+        /* 4. The 3D Grid System */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            padding: 20px 0;
+            perspective: 1000px; /* Essential for 3D */
+        }
+
+        .card-wrap {
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .card {
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.1s ease-out, border-color 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Gold Glow on Hover */
+        .card-wrap:hover .card {
+            border-color: #d4af37;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+        }
+
+        /* 5. The "Scanner" Animation Overlay */
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 5px; /* Thin laser line */
+            background: #d4af37;
+            box-shadow: 0 0 10px #d4af37;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .card-wrap:hover .card::after {
+            opacity: 1;
+            animation: scan 1.5s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            50% { top: 100%; opacity: 1; }
+            51% { opacity: 0; }
+            100% { top: 0; opacity: 0; }
+        }
+
+        /* 6. Image Styling */
+        .img-container {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            filter: grayscale(80%) contrast(1.2); /* Blueprint look */
+        }
+
+        .card-wrap:hover img {
+            transform: scale(1.1);
+            filter: grayscale(0%) contrast(1.1); /* Color returns on hover */
+        }
+
+        /* Tech Grid Overlay on Images */
+        .img-container::before {
+            content: '';
+            position: absolute;
+            top:0; left:0; width:100%; height:100%;
+            background: 
+                linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 20px 20px; /* Grid squares */
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .card h3 {
+            color: #fff;
+            margin: 15px 0 5px 0;
+            padding: 0 15px;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+        }
+
+        .card p {
+            color: #888;
+            padding: 0 15px 20px 15px;
+            font-size: 0.9rem;
+            font-family: monospace;
+            text-transform: uppercase;
+        }
+
+        /* 7. Button Styling */
+        .btn {
+            background: transparent;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            background: #d4af37;
+            color: #000;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <video autoplay muted loop playsinline class="video-bg">
+        <source src="./images/3171546-hd_1920_1080_30fps.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <nav class="navbar">
+        <div class="logo">FORMATIME</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html" class="active">Back to Products</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="text-section">
+            <h2>Select Your Engine</h2>
+            <p>// INITIALIZING MOVEMENT DATABASE...</p>
+        </div>
+
+        <div class="grid">
+            
+            <div class="card-wrap">
+                <div class="card tilt-element">
+                    <div class="img-container">
+                        <img src="./images/movement 1.jpg" alt="Movement">
+                    </div>
+                    <h3>ETA 2824-2</h3>
+                    <p>Swiss Automatic | High Beat</p>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card tilt-element">
+                    <div class="img-container">
+                        <img src="./images/movement 2.jpg" alt="Movement">
+                    </div>
+                    <h3>Seiko NH35</h3>
+                    <p>Japan Automatic | Reliable</p>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card tilt-element">
+                    <div class="img-container">
+                        <img src="./images/movement 3.jpg" alt="Movement">
+                    </div>
+                    <h3>Miyota 9015</h3>
+                    <p>Japan Slim | Smooth Sweep</p>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card tilt-element">
+                    <div class="img-container">
+                        <img src="./images/movement 4.jpeg" alt="Movement">
+                    </div>
+                    <h3>Valjoux 7750</h3>
+                    <p>Swiss Chronograph</p>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card tilt-element">
+                    <div class="img-container">
+                        <img src="./images/movement 5.avif" alt="Movement">
+                    </div>
+                    <h3>Ronda 715</h3>
+                    <p>Swiss Quartz | Precision</p>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card tilt-element">
+                    <div class="img-container">
+                        <img src="./images/swiss manual correct.png" alt="Movement">
+                    </div>
+                    <h3>Unitas 6497</h3>
+                    <p>Swiss Manual | Pocket Style</p>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card tilt-element">
+                    <div class="img-container">
+                        <img src="./images/movement 7.webp" alt="Movement">
+                    </div>
+                    <h3>Seagull Tourbillon</h3>
+                    <p>Manual Wind | Exposed Cage</p>
+                </div>
+            </div>
+
+             <div class="card-wrap">
+                <div class="card tilt-element">
+                    <div class="img-container">
+                        <img src="./images/movement 8.webp" alt="Movement">
+                    </div>
+                    <h3>Sellita SW200</h3>
+                    <p>Swiss Auto | ETA Alt</p>
+                </div>
+            </div>
+
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+             <a href="contact.html" class="btn">Start Your Build</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Formatime. Hand Assembled.</p>
+    </footer>
+
+    <script>
+        const cards = document.querySelectorAll('.card-wrap');
+
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const cardRect = card.getBoundingClientRect();
+                const x = e.clientX - cardRect.left - cardRect.width / 2;
+                const y = e.clientY - cardRect.top - cardRect.height / 2;
+                
+                // Tilt Intensity
+                const intensity = 15; 
+
+                const rotateY = x / intensity;
+                const rotateX = -y / intensity;
+                
+                card.querySelector('.tilt-element').style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                 card.querySelector('.tilt-element').style.transform = `rotateX(0deg) rotateY(0deg)`;
+            });
+        });
+    </script>
+
+</body>
+</html>

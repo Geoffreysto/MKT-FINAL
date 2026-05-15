@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formatime | Faces</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        /* --- THE "TIMEPIECE GALLERY" THEME --- */
+
+        /* 1. Video Background - Moody and focused */
+        .video-bg {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            z-index: -2;
+            object-fit: cover;
+            filter: brightness(30%) contrast(1.1);
+        }
+
+        /* 2. The "Museum Display Case" Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 50px;
+            
+            /* Overhead Lighting Effect */
+            background: linear-gradient(to bottom, rgba(30, 30, 30, 0.8), rgba(10, 10, 10, 0.95));
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            /* A strong gold light source from the top */
+            border-top: 3px solid rgba(212, 175, 55, 0.6);
+            box-shadow: 0 -10px 30px rgba(212, 175, 55, 0.1), 0 20px 50px rgba(0,0,0,0.8);
+            border-radius: 15px;
+        }
+
+        /* 3. Typography */
+        .text-section h2 {
+            font-size: 3rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            /* Subtle gold text shadow */
+            text-shadow: 0 2px 15px rgba(212, 175, 55, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .text-section p {
+            color: #ccc;
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        /* 4. The 3D Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            padding: 40px 0;
+            perspective: 1000px;
+        }
+
+        .card-wrap {
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .card {
+            /* Dark, elegant background for the art */
+            background: radial-gradient(circle at center, #2a2a2a, #0a0a0a);
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 30px 20px; /* More padding for elegant spacing */
+            text-align: center;
+            position: relative;
+            transition: transform 0.1s ease-out, border-color 0.3s;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+
+        /* Hover State */
+        .card-wrap:hover .card {
+            border-color: #d4af37;
+            /* Stronger glow on hover */
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(212, 175, 55, 0.2);
+        }
+
+        /* 5. Circular Image Styling (The Watch "Bezel") */
+        .img-container {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 25px auto; /* Center circle */
+            border-radius: 50%;
+            /* The glowing bezel ring */
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 0 15px rgba(212, 175, 55, 0.1);
+            overflow: hidden;
+            transition: 0.5s ease;
+            background: #000;
+        }
+
+        .card-wrap:hover .img-container {
+            border-color: #d4af37;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5), 0 0 25px rgba(212, 175, 55, 0.4);
+            transform: scale(1.05); /* The whole bezel pops out */
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            /* Slightly dim by default to make hover pop */
+            filter: brightness(0.9);
+        }
+
+        /* The dramatic zoom effect on hover */
+        .card-wrap:hover img {
+            transform: scale(1.2); /* Big zoom to see details */
+            filter: brightness(1.1) contrast(1.1);
+        }
+
+        /* 6. Text Styling */
+        .card-info {
+            transform: translateZ(20px); /* Makes text float above card */
+        }
+
+        .card h3 {
+            color: #fff;
+            margin: 0 0 10px 0;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .card p {
+            color: #d4af37; /* Gold accent color for specs */
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* Button Styling */
+        .btn {
+            background: transparent;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: 0.3s;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            background: #d4af37;
+            color: #000;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <video autoplay muted loop playsinline class="video-bg">
+        <source src="./images/1034068-hd_1920_1080_25fps.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <nav class="navbar">
+        <div class="logo">FORMATIME</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html" class="active">Back to Products</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="text-section">
+            <h2>The Gallery of Faces</h2>
+            <p>Browse our curated collection of dials. The face defines the watch.</p>
+        </div>
+
+        <div class="grid">
+            
+            <div class="card-wrap">
+                <div class="card tilt-element">
+                    <div class="img-container">
+                        <img src="./images/rolex sub creect.avif" alt="Rolex Face">
+                    </div>
+                    <div class="card-info">
+                        <h3>Rolex Submariner</h3>
+                        <p>Black Dial | 40mm</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card tilt-element">
+                    <div class="img-container">
+                        <img src="./images/omega blue correct.avif" alt="Omega Face">
+                    </div>
+                    <div class="card-info">
+                        <h3>Omega Seamaster</h3>
+                        <p>Blue Wave | 42mm</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card tilt-element">
+                    <div class="img-container">
+                        <img src="./images/patek correct.webp" alt="Patek Face">
+                    </div>
+                    <div class="card-info">
+                        <h3>Patek Nautilus</h3>
+                        <p>Blue Ribbed | 40mm</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card tilt-element">
+                    <div class="img-container">
+                        <img src="./images/audemar cirrect.jpg" alt="AP Face">
+                    </div>
+                    <div class="card-info">
+                        <h3>AP Royal Oak</h3>
+                        <p>Black Tapisserie | 41mm</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card tilt-element">
+                    <div class="img-container">
+                        <img src="./images/seiko correct.jpg" alt="Seiko Face">
+                    </div>
+                    <div class="card-info">
+                        <h3>Seiko Cocktail</h3>
+                        <p>Ice Blue Texture | 40mm</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card tilt-element">
+                    <div class="img-container">
+                        <img src="./images/panda correct.avif" alt="Rolex Face">
+                    </div>
+                    <div class="card-info">
+                        <h3>Rolex Daytona</h3>
+                        <p>Panda Dial | 40mm</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card tilt-element">
+                    <div class="img-container">
+                        <img src="./images/tudor correct.avif" alt="Tudor Face">
+                    </div>
+                    <div class="card-info">
+                        <h3>Tudor Black Bay</h3>
+                        <p>Matte Black | 41mm</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card tilt-element">
+                    <div class="img-container">
+                        <img src="./images/santos correct.avif" alt="Cartier Face">
+                    </div>
+                    <div class="card-info">
+                        <h3>Cartier Santos</h3>
+                        <p>White Roman | Square</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card tilt-element">
+                    <div class="img-container">
+                        <img src="./images/panerai correct.webp" alt="Panerai Face">
+                    </div>
+                    <div class="card-info">
+                        <h3>Panerai Luminor</h3>
+                        <p>Sandwich Dial | 44mm</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card tilt-element">
+                    <div class="img-container">
+                        <img src="./images/iwc correct.jpg" alt="IWC Face">
+                    </div>
+                    <div class="card-info">
+                        <h3>IWC Big Pilot</h3>
+                        <p>Green Sunburst | 43mm</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card tilt-element">
+                    <div class="img-container">
+                        <img src="./images/breitling correct.jpg" alt="Breitling Face">
+                    </div>
+                    <div class="card-info">
+                        <h3>Breitling Navitimer</h3>
+                        <p>Blue Chrono | 41mm</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-wrap">
+                <div class="card tilt-element">
+                    <div class="img-container">
+                        <img src="./images/skeleton correct.webp" alt="Skeleton Face">
+                    </div>
+                    <div class="card-info">
+                        <h3>Open Heart</h3>
+                        <p>Exposed Movement | 42mm</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+             <a href="contact.html" class="btn">Start Your Build</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Formatime. Hand Assembled.</p>
+    </footer>
+
+    <script>
+        const cards = document.querySelectorAll('.card-wrap');
+
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const cardRect = card.getBoundingClientRect();
+                const x = e.clientX - cardRect.left - cardRect.width / 2;
+                const y = e.clientY - cardRect.top - cardRect.height / 2;
+                
+                // Tilt intensity
+                const intensity = 20; 
+
+                const rotateY = x / intensity;
+                const rotateX = -y / intensity;
+                
+                card.querySelector('.tilt-element').style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                 card.querySelector('.tilt-element').style.transform = `rotateX(0deg) rotateY(0deg)`;
+            });
+        });
+    </script>
+
+</body>
+</html>

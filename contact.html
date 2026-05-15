@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formatime | The Configurator</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        /* --- GLOBAL SETUP --- */
+        body {
+            margin: 0;
+            background: #050505; /* Deep Black */
+            color: #ccc;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- THE MOVING BRAND BACKGROUND --- */
+        .brand-bg {
+            position: fixed;
+            top: -10%; 
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            z-index: -1;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 40px; /* Space between rows */
+            transform: rotate(-8deg); /* Racing Tilt */
+            opacity: 0.35; /* Adjusted opacity so colors are visible but don't blind the user */
+        }
+
+        .marquee-row {
+            display: flex;
+            white-space: nowrap;
+            font-size: 5rem; 
+            font-weight: 900;
+            line-height: 1;
+            align-items: center;
+        }
+
+        /* --- BRAND SPECIFIC STYLES (Colors & Fonts) --- */
+        .brand-word { margin: 0 40px; }
+
+        /* 1. ROLEX: Green, Serif */
+        .b-rolex { color: #006039; font-family: 'Garamond', 'Times New Roman', serif; font-weight: bold; }
+        
+        /* 2. OMEGA: Red, Geometric Sans */
+        .b-omega { color: #C41E3A; font-family: 'Futura', 'Century Gothic', sans-serif; letter-spacing: 5px; font-weight: 500; }
+        
+        /* 3. TAG HEUER: Green/Red, Heavy Sans */
+        .b-tag { font-family: 'Impact', 'Arial Black', sans-serif; letter-spacing: -2px; }
+        .tag-green { color: #289728; } .tag-red { color: #E90000; }
+        
+        /* 4. SEIKO: Blue, Serif */
+        .b-seiko { color: #78a2f3; font-family: 'Times New Roman', serif; letter-spacing: 2px; }
+        
+        /* 5. PATEK PHILIPPE: Gold, Light Sans */
+        .b-patek { color: #d4af37; font-family: 'Helvetica', sans-serif; font-weight: 300; text-transform: uppercase; letter-spacing: 1px; }
+        
+        /* 6. AUDEMARS PIGUET: White, Serif */
+        .b-ap { color: #ffffff; font-family: 'Times New Roman', serif; letter-spacing: 2px; }
+        
+        /* 7. RICHARD MILLE: White, Tech/Mono */
+        .b-rm { color: #ffffff; font-family: 'Courier New', monospace; font-weight: 900; letter-spacing: -3px; transform: scaleY(1.2); }
+        
+        /* 8. CARTIER: White, Cursive/Serif */
+        .b-cartier { color: #ffffff; font-family: 'Didot', 'Bodoni MT', serif; font-style: italic; font-weight: bold; }
+        
+        /* 9. PANERAI: Lume Blue, Slab Serif */
+        .b-panerai { color: #88c9f9; font-family: 'Rockwell', 'Courier', serif; font-weight: bold; letter-spacing: 2px; }
+        
+        /* 10. IWC: White, Wide Serif */
+        .b-iwc { color: #ffffff; font-family: 'Times New Roman', serif; font-weight: 900; letter-spacing: 5px; }
+        
+        /* 11. BREITLING: Yellow, Script/Serif */
+        .b-breitling { color: #ffc600; font-family: 'Brush Script MT', cursive; font-size: 6rem; }
+        
+        /* 12. HUBLOT: White, Plain Sans */
+        .b-hublot { color: #ffffff; font-family: 'Arial', sans-serif; font-weight: 900; letter-spacing: 3px; }
+        
+        /* 13. TUDOR: Red, Sans */
+        .b-tudor { color: #D7282F; font-family: 'Verdana', sans-serif; font-weight: bold; letter-spacing: 2px; }
+        
+        /* 14. JAEGER-LECOULTRE: Gold, Serif */
+        .b-jlc { color: #eebb66; font-family: 'Georgia', serif; font-size: 4rem; letter-spacing: 1px; }
+        
+        /* 15. BLANCPAIN: White, Serif */
+        .b-blancpain { color: #ffffff; font-family: 'Garamond', serif; font-weight: bold; }
+        
+        /* 16. VACHERON: White, Serif */
+        .b-vacheron { color: #ffffff; font-family: 'Times', serif; text-transform: uppercase; font-size: 3.5rem; }
+
+        /* 17. CASIO: Blue, Eurostile/Sans */
+        .b-casio { color: #0057b8; font-family: 'Arial Black', sans-serif; letter-spacing: -1px; }
+
+        /* 18. HAMILTON: Orange, Block */
+        .b-hamilton { color: #ff8c00; font-family: 'Trebuchet MS', sans-serif; font-style: italic; font-weight: 900; }
+
+        /* 19. TISSOT: Red + White, Serif/Sans */
+        .b-tissot { color: #ffffff; font-family: 'Helvetica', sans-serif; font-weight: bold; border: 3px solid #E60000; padding: 0 10px; background: #E60000; }
+
+        /* 20. GRAND SEIKO: Gold, Gothic */
+        .b-gs { color: #d4af37; font-family: 'Old English Text MT', 'Garamond', serif; }
+
+
+        /* Animation Directions */
+        .scroll-left { animation: scrollLeft 70s linear infinite; }
+        .scroll-right { animation: scrollRight 70s linear infinite; }
+
+        @keyframes scrollLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-20%); }
+        }
+        @keyframes scrollRight {
+            0% { transform: translateX(-20%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Dark Overlay to make form readable */
+        .vignette-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            /* Stronger fade in center for readability */
+            background: radial-gradient(circle at center, rgba(5,5,5,0.9) 25%, rgba(5,5,5,0.5) 100%);
+            pointer-events: none;
+        }
+
+
+        /* --- PAGE LAYOUT --- */
+        .contact-container {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 100px;
+            padding-bottom: 50px;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Narrative Panel */
+        .info-panel {
+            flex: 0.8;
+            padding-top: 20px;
+            text-align: right; 
+        }
+
+        .headline {
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 20px;
+            color: #fff;
+            letter-spacing: -1px;
+            text-shadow: 0 5px 15px rgba(0,0,0,1);
+        }
+
+        .headline span { color: #d4af37; }
+
+        .sub-text {
+            color: #aaa;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 50px;
+            max-width: 400px;
+            margin-left: auto; 
+            border-right: 1px solid #333;
+            padding-right: 20px;
+            background: rgba(0,0,0,0.6); 
+            backdrop-filter: blur(5px);
+        }
+
+        /* World Clock Module */
+        .time-module {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 15px;
+            font-family: 'Courier New', monospace;
+        }
+        .clock-row { display: flex; gap: 20px; color: #888; transition: 0.3s; font-weight: bold; }
+        .clock-row.active-loc { color: #d4af37; text-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
+
+
+        /* Form Panel */
+        .form-panel {
+            flex: 1;
+            background: #0e0e0e;
+            padding: 50px;
+            border: 1px solid #222;
+            box-shadow: 0 30px 70px rgba(0,0,0,1); 
+            position: relative;
+            backdrop-filter: blur(10px); 
+        }
+
+        .form-header {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #444;
+            border-bottom: 1px solid #222;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* --- INPUTS --- */
+        .form-section { margin-bottom: 30px; }
+        .section-title { font-size: 0.9rem; color: #d4af37; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; }
+
+        .input-group { position: relative; margin-bottom: 20px; }
+
+        .form-input {
+            width: 100%;
+            background: #141414;
+            border: 1px solid #222;
+            border-left: 2px solid #333;
+            padding: 15px 20px;
+            font-size: 1rem;
+            color: #fff;
+            outline: none;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', sans-serif;
+        }
+
+        .form-input:hover { background: #1a1a1a; }
+        
+        .form-input:focus {
+            background: #181818;
+            border-color: #333;
+            border-left: 4px solid #d4af37; 
+            padding-left: 18px;
+            box-shadow: 5px 0 15px -5px rgba(212, 175, 55, 0.2);
+        }
+
+        select.form-input { appearance: none; cursor: pointer; color: #aaa; }
+        select.form-input option { background: #000; color: #fff; }
+        .select-wrapper { position: relative; }
+        .select-wrapper::after {
+            content: '▼'; font-size: 0.7rem; color: #d4af37; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); pointer-events: none;
+        }
+        textarea.form-input { resize: vertical; min-height: 80px; }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #d4af37, #b08d26);
+            color: #000;
+            border: none;
+            padding: 20px;
+            font-size: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.2s;
+            margin-top: 10px;
+            box-shadow: inset 1px 1px 0 rgba(255,255,255,0.4), 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .btn-submit:hover { filter: brightness(1.1); }
+        .btn-submit:active { transform: scale(0.98); box-shadow: none; }
+
+        @media (max-width: 900px) {
+            .contact-container { flex-direction: column; align-items: center; gap: 40px; }
+            .info-panel { text-align: center; padding: 0 20px; }
+            .sub-text { border: none; margin: 0 auto 30px auto; }
+            .time-module { align-items: center; }
+            .form-panel { width: 90%; }
+            .marquee-row { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">FORMATIME</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="story.html">Story</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="gallery.html">The Vault</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="brand-bg">
+        <div class="marquee-row scroll-left">
+            <span class="brand-word b-rolex">ROLEX</span>
+            <span class="brand-word b-omega">OMEGA</span>
+            <span class="brand-word b-seiko">SEIKO</span>
+            <span class="brand-word b-tag"><span class="tag-green">TAG</span><span class="tag-red">HEUER</span></span>
+            <span class="brand-word b-patek">PATEK PHILIPPE</span>
+            <span class="brand-word b-casio">CASIO</span>
+            <span class="brand-word b-rolex">ROLEX</span>
+        </div>
+        
+        <div class="marquee-row scroll-right">
+            <span class="brand-word b-rm">RICHARD MILLE</span>
+            <span class="brand-word b-cartier">Cartier</span>
+            <span class="brand-word b-ap">AUDEMARS PIGUET</span>
+            <span class="brand-word b-panerai">PANERAI</span>
+            <span class="brand-word b-iwc">IWC</span>
+            <span class="brand-word b-rm">RICHARD MILLE</span>
+        </div>
+        
+        <div class="marquee-row scroll-left">
+            <span class="brand-word b-jlc">Jaeger-LeCoultre</span>
+            <span class="brand-word b-hublot">HUBLOT</span>
+            <span class="brand-word b-breitling">Breitling</span>
+            <span class="brand-word b-blancpain">BLANCPAIN</span>
+            <span class="brand-word b-vacheron">VACHERON CONSTANTIN</span>
+            <span class="brand-word b-jlc">Jaeger-LeCoultre</span>
+        </div>
+        
+        <div class="marquee-row scroll-right">
+            <span class="brand-word b-tudor">TUDOR</span>
+            <span class="brand-word b-gs">Grand Seiko</span>
+            <span class="brand-word b-hamilton">HAMILTON</span>
+            <span class="brand-word b-tissot">TISSOT</span>
+            <span class="brand-word b-seiko">ORIS</span>
+            <span class="brand-word b-tudor">TUDOR</span>
+        </div>
+        
+         <div class="marquee-row scroll-left">
+            <span class="brand-word b-rolex">ROLEX</span>
+            <span class="brand-word b-omega">OMEGA</span>
+            <span class="brand-word b-seiko">SEIKO</span>
+            <span class="brand-word b-tag"><span class="tag-green">TAG</span><span class="tag-red">HEUER</span></span>
+            <span class="brand-word b-patek">PATEK PHILIPPE</span>
+            <span class="brand-word b-casio">CASIO</span>
+        </div>
+    </div>
+
+    <div class="vignette-overlay"></div>
+
+
+    <div class="contact-container">
+        
+        <div class="info-panel">
+            <div class="headline">Start Your<br><span>Configuration</span></div>
+            <p class="sub-text">
+                We source the impossible. From Swiss hearts to Japanese precision, we build the watch that the big brands refuse to make.
+                Use this terminal to specify your build requirements.
+            </p>
+
+            <div class="time-module">
+                <div class="clock-row">Geneva <span id="time-gva">00:00</span></div>
+                <div class="clock-row active-loc">Decorah <span id="time-dec">00:00</span></div>
+                <div class="clock-row">Santa Cruz <span id="time-sc">00:00</span></div>
+            </div>
+        </div>
+
+        <div class="form-panel">
+            <div class="form-header">
+                <span>Ref: CUSTOM-BUILD-01</span>
+                <span>Status: WAITING FOR INPUT</span>
+            </div>
+
+            <form>
+                <div class="form-section">
+                    <div class="section-title">01. Identity</div>
+                    <div class="input-group">
+                        <input type="text" class="form-input" placeholder="Your Name" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" class="form-input" placeholder="Contact Email" required>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">02. Specifications</div>
+                    
+                    <div class="input-group select-wrapper">
+                        <select class="form-input">
+                            <option value="" disabled selected>Select Strap Material</option>
+                            <option value="leather">Italian Leather (Black)</option>
+                            <option value="leather-brown">Italian Leather (Cognac)</option>
+                            <option value="steel">316L Stainless Steel Link</option>
+                            <option value="nato">Ballistic Nylon (NATO)</option>
+                            <option value="rubber">Vulcanized Rubber (Diver)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group select-wrapper">
+                        <select class="form-input">
+                            <option value="" disabled selected>Select Dial Face</option>
+                            <option value="panda">Panda Chronograph (White/Black)</option>
+                            <option value="stealth">Phantom Black (Matte)</option>
+                            <option value="sunburst">Sunburst Blue</option>
+                            <option value="skeleton">Open Work (Skeleton)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group select-wrapper">
+                        <select class="form-input">
+                            <option value="" disabled selected>Select Mechanism</option>
+                            <option value="quartz">Swiss Quartz (Precision)</option>
+                            <option value="auto">Japanese Automatic (NH35)</option>
+                            <option value="swiss-auto">Swiss Automatic (Sellita SW200)</option>
+                            <option value="mecha">Mecha-Quartz Hybrid</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">03. Customization</div>
+                    <div class="input-group">
+                        <textarea class="form-input" placeholder="Special Requests (Engraving, specific sourcing, etc.)"></textarea>
+                    </div>
+                    <div class="input-group">
+                        <textarea class="form-input" placeholder="Additional Comments"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    Submit Configuration
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Formatime. Hand Assembled.</p>
+    </footer>
+
+    <script>
+        // LIVE CLOCK SCRIPT
+        function updateClocks() {
+            const now = new Date();
+            const fmt = { hour: '2-digit', minute: '2-digit', hour12: false };
+
+            document.getElementById('time-dec').textContent = now.toLocaleTimeString('en-US', { ...fmt, timeZone: 'America/Chicago' });
+            document.getElementById('time-gva').textContent = now.toLocaleTimeString('en-US', { ...fmt, timeZone: 'Europe/Zurich' });
+            document.getElementById('time-sc').textContent = now.toLocaleTimeString('en-US', { ...fmt, timeZone: 'America/La_Paz' });
+        }
+        setInterval(updateClocks, 1000);
+        updateClocks(); 
+    </script>
+
+</body>
+</html>
