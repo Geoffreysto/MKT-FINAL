@@ -1,0 +1,221 @@
+/* --- Global Reset & Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #121212; /* Dark Luxury Background */
+    color: #ffffff;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+    transition: color 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* --- Navigation Bar --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: #000;
+    border-bottom: 1px solid #333;
+    position: relative;
+    z-index: 100; /* Ensures Nav stays on top of video */
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #d4af37; /* Gold */
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a:hover {
+    color: #d4af37;
+}
+
+.active {
+    border-bottom: 2px solid #d4af37;
+}
+
+/* --- HERO SECTION (Video Background Logic) --- */
+.hero {
+    width: 100%;
+    height: 90vh;           /* Covers most of the screen */
+    position: relative;     /* Anchor for absolute children */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;       /* Hides video spillover */
+}
+
+.back-video {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -2;            /* Puts video BEHIND everything */
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Darkens video so text pops */
+    z-index: -1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;            /* Puts text ON TOP of everything */
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #f1f1f1;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+}
+
+.btn {
+    display: inline-block;
+    background: #d4af37;
+    color: #000;
+    padding: 12px 30px;
+    margin-top: 20px;
+    font-weight: bold;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.btn:hover {
+    background: #fff;
+}
+
+/* --- Products Grid (For Products Page) --- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.card {
+    background: #1e1e1e;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #333;
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    background-color: #333;
+}
+
+.card h3 {
+    color: #d4af37;
+    margin-bottom: 10px;
+}
+
+/* --- Text Content Sections (Story/About Page) --- */
+.text-section {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.text-section h2 {
+    font-size: 2.5rem;
+    color: #d4af37;
+    margin-bottom: 20px;
+}
+
+.text-section p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: #ccc;
+}
+
+/* --- Forms (Contact Page) --- */
+.form-wrap {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #1e1e1e;
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #d4af37;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 10px;
+    background: #333;
+    border: none;
+    color: white;
+    border-radius: 4px;
+}
+
+/* --- Footer --- */
+footer {
+    margin-top: auto;
+    background: #000;
+    text-align: center;
+    padding: 20px;
+    color: #555;
+    font-size: 0.9rem;
+    position: relative;
+    z-index: 10;
+}
